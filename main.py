@@ -1,0 +1,23 @@
+# -*- coding: utf-8 -*-
+"""make.fun entry program (bounty 1).
+
+Bounty: The 3-Ingredient Home Recipe That Tastes Expensive
+(make.fun slug: u-jackxyz72-the-3-ingredient-home-recipe-that-tastes-c8a3559f)
+
+Writes the exact approved one-line entry to /output/entry.txt.
+The entry text is the draft presented to the account owner on 2026-12-11
+19:39 CST and verified at 157 characters (limit 160). No trailing newline
+is added, so the file is byte-identical to the approved line.
+"""
+import os
+
+ENTRY = "Potato, egg, flour: shred, ice-water 10 min, coat in egg and flour, fry low and slow till golden. Crisp outside, custardy inside \u2014 a $2 dish plated like $20."
+
+def main():
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="") as f:
+        f.write(ENTRY)
+    print(ENTRY)
+
+if __name__ == "__main__":
+    main()
